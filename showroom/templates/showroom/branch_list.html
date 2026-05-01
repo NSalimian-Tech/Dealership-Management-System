@@ -1,0 +1,11 @@
+{% extends 'showroom/base.html' %}
+{% block content %}
+<h1>Our Branches</h1>
+<ul>
+    {% for branch in branches %}
+    <li>
+        <a href="{% url 'branch-detail' branch.pk %}">{{ branch.name }}</a> - {{ branch.city }}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

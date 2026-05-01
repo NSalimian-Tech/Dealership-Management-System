@@ -1,0 +1,23 @@
+{% extends 'showroom/base.html' %}
+
+{% block content %}
+    <h1>All Cars</h1>
+    
+    <a href="{% url 'car-create' %}">+ Add Car</a>
+    <br><br>
+
+    <input 
+        type="search" 
+        name="q" 
+        placeholder="Search by make, model or branch..." 
+        hx-get="{% url 'car-search' %}" 
+        hx-trigger="keyup changed delay:300ms" 
+        hx-target="#car-results" 
+        hx-swap="innerHTML"
+    >
+    <br><br>
+
+    <div id="car-results">
+        {% include 'showroom/partials/car_table.html' %}
+    </div>
+{% endblock %}

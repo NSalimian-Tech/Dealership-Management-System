@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Dealership</title>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+    <nav>
+        <a href="{% url 'branch-list' %}">Branches</a> |
+        <a href="{% url 'car-list' %}">Cars</a> |
+        <a href="{% url 'seller-list' %}">Sellers</a>
+    </nav>
+    <hr>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+</body>
+</html>
